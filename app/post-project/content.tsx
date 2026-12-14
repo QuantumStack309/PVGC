@@ -7,6 +7,11 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Upload } from 'lucide-rea
 import { ease } from '@/lib/animations'
 import { Container } from '@/components/ui/Container'
 import { PROJECT_TYPES, PROJECT_TIMELINE_OPTIONS } from '@/lib/constants'
+import { COUNTRIES } from '@/lib/countries'
+import { isValidEmail, isValidPhone } from '@/lib/validation'
+import { PhoneField } from '@/components/ui/PhoneField'
+
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c, label: c }))
 
 // ─── Steps ──────────────────────────────────────────────────────────────────
 // NOTE: the live site's wizard only exposes step 1's fields in its static
@@ -33,10 +38,10 @@ const initialState: FormState = {
 }
 
 function Input({
-  label, value, onChange, placeholder, type = 'text', required,
+  label, value, onChange, placeholder, type = 'text', required, error,
 }: {
   label: string; value: string; onChange: (v: string) => void
-  placeholder?: string; type?: string; required?: boolean
+  placeholder?: string; type?: string; required?: boolean; error?: string
 }) {
   return (
     <div>
@@ -49,8 +54,10 @@ function Input({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
+        aria-invalid={!!error}
         className="w-full bg-bg-primary border border-border rounded-lg px-4 py-3 font-body text-body-sm text-text-primary placeholder:text-text-muted/60 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all duration-200"
       />
+      {error && <p className="mt-1.5 font-body text-body-xs text-red-600">{error}</p>}
     </div>
   )
 }
@@ -116,10 +123,15 @@ export default function PostProjectContent() {
 
   const isLast = step === STEP_LABELS.length - 1
 
+  const contactEmailError = form.contactEmail && !isValidEmail(form.contactEmail)
+    ? 'Enter a valid email address.' : undefined
+  const contactPhoneError = form.contactPhone && !isValidPhone(form.contactPhone)
+    ? 'Enter a valid phone number.' : undefined
+
   const canContinue = () => {
     if (step === 0) return form.companyName && form.country && form.projectType
     if (step === 1) return form.testTypes
-    if (step === 4) return form.contactEmail
+    if (step === 4) return form.contactEmail && !contactEmailError && !contactPhoneError
     return true
   }
 
@@ -127,6 +139,10 @@ export default function PostProjectContent() {
     e.preventDefault()
     if (!isLast) {
       setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1))
+      return
+    }
+    if (contactEmailError || contactPhoneError) {
+      setError('Please fix the highlighted fields before submitting.')
       return
     }
     setLoading(true)
@@ -206,7 +222,7 @@ export default function PostProjectContent() {
                     <>
                       <Input label="Company Name" value={form.companyName} onChange={set('companyName')} required placeholder="e.g. Northern Ridge Mining Corp." />
                       <Input label="Mine / Site Name" value={form.siteName} onChange={set('siteName')} placeholder="e.g. Copper Ridge Site" />
-                      <Input label="Country" value={form.country} onChange={set('country')} required placeholder="e.g. Chile" />
+                      <Select label="Country" value={form.country} onChange={set('country')} options={COUNTRY_OPTIONS} placeholder="Select a country" required />
                       <Select label="Project Type" value={form.projectType} onChange={set('projectType')} options={PROJECT_TYPES} required />
                     </>
                   )}
@@ -246,8 +262,8 @@ export default function PostProjectContent() {
                   {step === 4 && (
                     <>
                       <Input label="Contact Name" value={form.contactName} onChange={set('contactName')} placeholder="Jane Smith" />
-                      <Input label="Contact Email" type="email" value={form.contactEmail} onChange={set('contactEmail')} required placeholder="jane@firm.com" />
-                      <Input label="Contact Phone" type="tel" value={form.contactPhone} onChange={set('contactPhone')} placeholder="+1 (000) 000-0000" />
+                      <Input label="Contact Email" type="email" value={form.contactEmail} onChange={set('contactEmail')} required placeholder="jane@firm.com" error={contactEmailError} />
+                      <PhoneField label="Contact Phone" value={form.contactPhone} onChange={set('contactPhone')} error={contactPhoneError} />
                     </>
                   )}
                 </motion.div>
