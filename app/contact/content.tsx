@@ -2,29 +2,34 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Link from 'next/link'
-import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
+import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle2, Loader2, Briefcase, FlaskConical } from 'lucide-react'
 import { ease, viewportProps } from '@/lib/animations'
-import { CONTACT_INFO, SERVICE_CATEGORIES } from '@/lib/constants'
+import { CONTACT_INFO, PROJECT_TIMELINE_OPTIONS } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 
-// ─── Form state type ──────────────────────────────────────────────────────────
+// ─── Form state types ──────────────────────────────────────────────────────────
 
-type FormData = {
-  name: string; company: string; email: string; phone: string;
-  service: string; description: string; timeline: string
+type Mode = 'project' | 'lab'
+
+type ProjectFormData = {
+  company: string; location: string; email: string; phone: string
+  testTypes: string; sampleVolume: string; timeline: string
+}
+type LabFormData = {
+  labName: string; country: string; email: string; phone: string
 }
 
-const initialForm: FormData = {
-  name: '', company: '', email: '', phone: '',
-  service: '', description: '', timeline: '',
+const initialProjectForm: ProjectFormData = {
+  company: '', location: '', email: '', phone: '', testTypes: '', sampleVolume: '', timeline: '',
 }
+const initialLabForm: LabFormData = { labName: '', country: '', email: '', phone: '' }
 
-// ─── Input component ──────────────────────────────────────────────────────────
+// ─── Input components ──────────────────────────────────────────────────────────
 
 function Field({
-  label, type = 'text', name, value, onChange, required, placeholder,
+  label, type = 'text', value, onChange, required, placeholder,
 }: {
-  label: string; type?: string; name: keyof FormData
+  label: string; type?: string
   value: string; onChange: (v: string) => void
   required?: boolean; placeholder?: string
 }) {
@@ -35,7 +40,6 @@ function Field({
       </label>
       <input
         type={type}
-        name={name}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -47,9 +51,9 @@ function Field({
 }
 
 function SelectField({
-  label, name, value, onChange, required, options, placeholder,
+  label, value, onChange, required, options, placeholder,
 }: {
-  label: string; name: keyof FormData; value: string
+  label: string; value: string
   onChange: (v: string) => void; required?: boolean
   options: { value: string; label: string }[]; placeholder?: string
 }) {
@@ -59,7 +63,6 @@ function SelectField({
         {label}{required && <span className="text-sage-dark ml-0.5">*</span>}
       </label>
       <select
-        name={name}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
@@ -74,61 +77,61 @@ function SelectField({
   )
 }
 
-// ─── Process steps ────────────────────────────────────────────────────────────
+// ─── What Happens Next steps ────────────────────────────────────────────────────
 
 const processSteps = [
-  { step: '01', title: 'Submit Inquiry', body: 'Complete the form with your project details, testing requirements, and timeline.' },
-  { step: '02', title: 'Receive Proposal', body: 'Our team will provide a detailed scope, timeline, and cost estimate.' },
-  { step: '03', title: 'Begin Testing', body: 'Upon approval, we coordinate sample receipt, testing, and provide regular progress updates.' },
+  { step: '01', title: 'Submit Brief', body: 'Complete the form with your project details, testing requirements, and timeline.' },
+  { step: '02', title: 'Get Matched', body: 'PVGC matches your brief to qualified labs — options arrive within 24 hours.' },
+  { step: '03', title: 'Select & Start', body: 'Choose a lab, coordinate sample shipment, and testing begins.' },
 ]
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ContactContent() {
-  const [form, setForm] = useState<FormData>(initialForm)
+  const [mode, setMode] = useState<Mode>('project')
+  const [projectForm, setProjectForm] = useState<ProjectFormData>(initialProjectForm)
+  const [labForm, setLabForm] = useState<LabFormData>(initialLabForm)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const set = (field: keyof FormData) => (value: string) =>
-    setForm((prev) => ({ ...prev, [field]: value }))
+  const setProject = (field: keyof ProjectFormData) => (value: string) =>
+    setProjectForm((prev) => ({ ...prev, [field]: value }))
+  const setLab = (field: keyof LabFormData) => (value: string) =>
+    setLabForm((prev) => ({ ...prev, [field]: value }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setError(null)
     try {
-      await fetch('/', {
+      const payload = mode === 'project'
+        ? { mode, ...projectForm }
+        : { mode, ...labForm }
+
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'project-inquiry',
-          name:        form.name,
-          company:     form.company,
-          email:       form.email,
-          phone:       form.phone,
-          service:     form.service,
-          description: form.description,
-          timeline:    form.timeline,
-        }).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       })
+      const data = await res.json()
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Something went wrong — please try again.')
+      }
       setSubmitted(true)
     } catch (err) {
-      console.error('Form submission error:', err)
+      setError(err instanceof Error ? err.message : 'Something went wrong — please try again.')
     } finally {
       setLoading(false)
     }
   }
 
-  const serviceOptions = SERVICE_CATEGORIES.map((c) => ({
-    value: c.id, label: c.category,
-  }))
-  serviceOptions.push({ value: 'other', label: 'Other / Not Sure' })
-
-  const timelineOptions = [
-    { value: 'immediate', label: 'Immediate (within 2 weeks)' },
-    { value: '1-3mo', label: '1 – 3 months' },
-    { value: '3-6mo', label: '3 – 6 months' },
-    { value: '6plus', label: '6+ months / Planning phase' },
-  ]
+  const reset = () => {
+    setSubmitted(false)
+    setProjectForm(initialProjectForm)
+    setLabForm(initialLabForm)
+    setError(null)
+  }
 
   return (
     <>
@@ -164,7 +167,7 @@ export default function ContactContent() {
               className="font-heading font-bold text-text-primary leading-[1.04] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}
             >
-              Let's start your testing program.
+              Let&rsquo;s get you matched.
             </motion.h1>
 
             <motion.p
@@ -173,8 +176,8 @@ export default function ContactContent() {
               transition={{ duration: 0.8, delay: 0.25, ease: ease.premium }}
               className="font-body text-body-lg text-text-secondary leading-relaxed"
             >
-              Submit your inquiry and our team will provide a detailed scope,
-              timeline, and cost estimate — typically within 24 hours.
+              Mine sites receive matched lab options within 24 hours. Labs
+              receive an approval decision within 5 business days.
             </motion.p>
           </div>
         </div>
@@ -192,6 +195,38 @@ export default function ContactContent() {
               viewport={viewportProps}
               transition={{ duration: 0.8, ease: ease.premium }}
             >
+              {/* Mode toggle */}
+              {!submitted && (
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  <button
+                    type="button"
+                    onClick={() => setMode('project')}
+                    className={cn(
+                      'flex items-center gap-2.5 px-5 py-3.5 rounded-xl border font-body text-body-sm font-medium transition-all duration-200',
+                      mode === 'project'
+                        ? 'bg-text-primary text-bg-primary border-text-primary'
+                        : 'bg-surface text-text-secondary border-border hover:border-sage'
+                    )}
+                  >
+                    <Briefcase size={15} />
+                    I have a project
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode('lab')}
+                    className={cn(
+                      'flex items-center gap-2.5 px-5 py-3.5 rounded-xl border font-body text-body-sm font-medium transition-all duration-200',
+                      mode === 'lab'
+                        ? 'bg-text-primary text-bg-primary border-text-primary'
+                        : 'bg-surface text-text-secondary border-border hover:border-sage'
+                    )}
+                  >
+                    <FlaskConical size={15} />
+                    I am a laboratory
+                  </button>
+                </div>
+              )}
+
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
@@ -206,71 +241,71 @@ export default function ContactContent() {
                       <CheckCircle2 size={24} className="text-sage-dark" strokeWidth={1.5} />
                     </div>
                     <h2 className="font-heading font-bold text-heading-md text-text-primary mb-3 tracking-tight">
-                      Inquiry received
+                      {mode === 'project' ? 'Project received' : 'Inquiry received'}
                     </h2>
                     <p className="font-body text-body-md text-text-secondary leading-relaxed mb-8 max-w-sm mx-auto">
-                      Thank you for reaching out. A member of our team will review
-                      your project details and respond within 24 hours.
+                      {mode === 'project'
+                        ? 'Thank you — we’re matching your brief to qualified labs now. Expect options within 24 hours.'
+                        : 'Thank you for your interest in joining the network. Our team will follow up shortly.'}
                     </p>
                     <button
-                      onClick={() => { setSubmitted(false); setForm(initialForm) }}
+                      onClick={reset}
                       className="font-body text-body-sm text-text-muted hover:text-text-primary transition-colors duration-200"
                     >
                       Submit another inquiry
                     </button>
                   </motion.div>
-                ) : (
+                ) : mode === 'project' ? (
                   <motion.form
-                    key="form"
-                    name="project-inquiry"
+                    key="project-form"
                     onSubmit={handleSubmit}
-                    data-netlify="true"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className="bg-surface border border-border rounded-2xl p-8 lg:p-10 space-y-6"
                   >
-                    {/* Required by Netlify Forms */}
-                    <input type="hidden" name="form-name" value="project-inquiry" />
-
                     <div>
                       <h2 className="font-heading font-semibold text-heading-sm text-text-primary mb-1 tracking-tight">
-                        Project Inquiry
+                        Post Your Project
                       </h2>
                       <p className="font-body text-body-sm text-text-muted">
-                        Fields marked with * are required.
+                        Fields marked with * are required. Free to post — PVGC
+                        only charges labs a placement fee when you award a project.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <Field label="Full Name" name="name" value={form.name} onChange={set('name')} required placeholder="Jane Smith" />
-                      <Field label="Company" name="company" value={form.company} onChange={set('company')} placeholder="Engineering Firm Inc." />
+                      <Field label="Company Name" value={projectForm.company} onChange={setProject('company')} required placeholder="Northern Ridge Mining Corp." />
+                      <Field label="Project Location" value={projectForm.location} onChange={setProject('location')} required placeholder="e.g. Chile" />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <Field label="Email" type="email" name="email" value={form.email} onChange={set('email')} required placeholder="jane@firm.com" />
-                      <Field label="Phone" type="tel" name="phone" value={form.phone} onChange={set('phone')} placeholder="+1 (000) 000-0000" />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <SelectField label="Testing Category" name="service" value={form.service} onChange={set('service')} options={serviceOptions} placeholder="Select a category" />
-                      <SelectField label="Project Timeline" name="timeline" value={form.timeline} onChange={set('timeline')} options={timelineOptions} placeholder="When do you need results?" />
+                      <Field label="Email" type="email" value={projectForm.email} onChange={setProject('email')} required placeholder="jane@firm.com" />
+                      <Field label="Phone" type="tel" value={projectForm.phone} onChange={setProject('phone')} placeholder="+1 (000) 000-0000" />
                     </div>
 
                     <div>
                       <label className="block font-body text-body-xs font-medium text-text-secondary mb-2 uppercase tracking-wider">
-                        Project Description<span className="text-sage-dark ml-0.5">*</span>
+                        Test Types Needed<span className="text-sage-dark ml-0.5">*</span>
                       </label>
                       <textarea
-                        name="description"
-                        value={form.description}
-                        onChange={(e) => set('description')(e.target.value)}
+                        value={projectForm.testTypes}
+                        onChange={(e) => setProject('testTypes')(e.target.value)}
                         required
-                        rows={5}
-                        placeholder="Briefly describe your project, the materials to be tested, and the purpose of the testing program..."
+                        rows={4}
+                        placeholder="e.g. Triaxial strength testing, 1-D consolidation, tailings characterization..."
                         className="w-full bg-bg-primary border border-border rounded-lg px-4 py-3 font-body text-body-sm text-text-primary placeholder:text-text-muted/60 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all duration-200 resize-none"
                       />
                     </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <Field label="Sample Volume Estimate" value={projectForm.sampleVolume} onChange={setProject('sampleVolume')} placeholder="e.g. 40 samples" />
+                      <SelectField label="Timeline" value={projectForm.timeline} onChange={setProject('timeline')} options={PROJECT_TIMELINE_OPTIONS} placeholder="When do you need results?" />
+                    </div>
+
+                    {error && (
+                      <p className="font-body text-body-sm text-red-600">{error}</p>
+                    )}
 
                     <button
                       type="submit"
@@ -284,7 +319,58 @@ export default function ContactContent() {
                         </>
                       ) : (
                         <>
-                          Submit Inquiry
+                          Post Project
+                          <ArrowRight size={16} />
+                        </>
+                      )}
+                    </button>
+                  </motion.form>
+                ) : (
+                  <motion.form
+                    key="lab-form"
+                    onSubmit={handleSubmit}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="bg-surface border border-border rounded-2xl p-8 lg:p-10 space-y-6"
+                  >
+                    <div>
+                      <h2 className="font-heading font-semibold text-heading-sm text-text-primary mb-1 tracking-tight">
+                        Join the Network
+                      </h2>
+                      <p className="font-body text-body-sm text-text-muted">
+                        A quick way in — for the full application (accreditations,
+                        equipment, pricing), use the Register a Lab form instead.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <Field label="Laboratory Name" value={labForm.labName} onChange={setLab('labName')} required placeholder="e.g. Cascade Geotechnical Labs" />
+                      <Field label="Country" value={labForm.country} onChange={setLab('country')} placeholder="e.g. Peru" />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <Field label="Email" type="email" value={labForm.email} onChange={setLab('email')} required placeholder="contact@lab.com" />
+                      <Field label="Phone" type="tel" value={labForm.phone} onChange={setLab('phone')} placeholder="+1 (000) 000-0000" />
+                    </div>
+
+                    {error && (
+                      <p className="font-body text-body-sm text-red-600">{error}</p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full inline-flex items-center justify-center gap-2.5 font-body font-semibold text-body-md px-7 py-4 rounded-full bg-text-primary text-bg-primary hover:bg-brown disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm"
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          Send Inquiry
                           <ArrowRight size={16} />
                         </>
                       )}
@@ -309,25 +395,24 @@ export default function ContactContent() {
                   Direct Contact
                 </p>
                 <div className="space-y-4">
-                  {CONTACT_INFO.email && (
-                    <a
-                      href={`mailto:${CONTACT_INFO.email}`}
-                      className="flex items-center gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-bg-secondary border border-border-light flex items-center justify-center shrink-0 group-hover:border-sage transition-colors duration-200">
-                        <Mail size={13} className="text-text-muted group-hover:text-sage-dark transition-colors" />
-                      </div>
-                      <span className="font-body text-body-sm text-text-secondary group-hover:text-text-primary transition-colors duration-200">
-                        {CONTACT_INFO.email}
-                      </span>
-                    </a>
-                  )}
+                  <a href={`mailto:${CONTACT_INFO.projectsEmail}`} className="flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-lg bg-bg-secondary border border-border-light flex items-center justify-center shrink-0 group-hover:border-sage transition-colors duration-200">
+                      <Mail size={13} className="text-text-muted group-hover:text-sage-dark transition-colors" />
+                    </div>
+                    <span className="font-body text-body-sm text-text-secondary group-hover:text-text-primary transition-colors duration-200">
+                      {CONTACT_INFO.projectsEmail} <span className="text-text-muted">(projects)</span>
+                    </span>
+                  </a>
+                  <a href={`mailto:${CONTACT_INFO.labsEmail}`} className="flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-lg bg-bg-secondary border border-border-light flex items-center justify-center shrink-0 group-hover:border-sage transition-colors duration-200">
+                      <Mail size={13} className="text-text-muted group-hover:text-sage-dark transition-colors" />
+                    </div>
+                    <span className="font-body text-body-sm text-text-secondary group-hover:text-text-primary transition-colors duration-200">
+                      {CONTACT_INFO.labsEmail} <span className="text-text-muted">(labs)</span>
+                    </span>
+                  </a>
                   {CONTACT_INFO.phones?.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone}`}
-                      className="flex items-center gap-3 group"
-                    >
+                    <a key={phone} href={`tel:${phone}`} className="flex items-center gap-3 group">
                       <div className="w-8 h-8 rounded-lg bg-bg-secondary border border-border-light flex items-center justify-center shrink-0 group-hover:border-sage transition-colors duration-200">
                         <Phone size={13} className="text-text-muted group-hover:text-sage-dark transition-colors" />
                       </div>
@@ -351,8 +436,8 @@ export default function ContactContent() {
                       <Clock size={13} className="text-sage-dark" />
                     </div>
                     <div>
-                      <p className="font-body text-body-sm text-text-primary font-medium">24-hour response</p>
-                      <p className="font-body text-body-xs text-text-muted">Proposal turnaround on business days</p>
+                      <p className="font-body text-body-sm text-text-primary font-medium">24-hour matching</p>
+                      <p className="font-body text-body-xs text-text-muted">Lab options arrive fast</p>
                     </div>
                   </div>
                 </div>
@@ -370,7 +455,7 @@ export default function ContactContent() {
                   What Happens Next
                 </p>
                 <div className="space-y-5">
-                  {processSteps.map((step, i) => (
+                  {processSteps.map((step) => (
                     <div key={step.step} className="flex gap-4">
                       <span className="font-mono text-mono-sm text-text-muted w-6 shrink-0 pt-0.5">
                         {step.step}
