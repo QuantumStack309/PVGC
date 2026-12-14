@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { ease } from '@/lib/animations'
+import { NETWORK_STATS } from '@/lib/constants'
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -24,19 +25,14 @@ const testParams = [
 ] as const
 
 const headlineLines = [
-  { text: 'Precision',   accent: false },
-  { text: 'Beneath the', accent: false },
-  { text: 'Surface.',    accent: true  },
+  { text: 'Connect Mine Sites',    accent: false },
+  { text: "with the World's Best", accent: false },
+  { text: 'Geotechnical Labs',     accent: true  },
 ] as const
 
 const trustBadges = ['D4767', 'D5311', 'D6528', 'D3080', 'D7012']
 
-const stats = [
-  { end: 40,  suffix: '+',  label: 'ASTM Standards', sub: 'Fully accredited'       },
-  { end: 7,   suffix: '',   label: 'Test Categories', sub: 'Soil, rock & hydraulic' },
-  { end: 100, suffix: '%',  label: 'ASTM Compliant',  sub: 'Every test, every time' },
-  { end: 24,  suffix: 'hr', label: 'Reporting',       sub: 'Fast-track available'   },
-] as const
+const stats = NETWORK_STATS
 
 
 // ─── ANIMATED COUNTER ─────────────────────────────────────────────────────────
@@ -298,7 +294,7 @@ export function HeroSection() {
             </motion.div>
 
             {/* Headline — clip reveals */}
-            <h1 className="mb-8 lg:mb-10" aria-label="Precision Beneath the Surface.">
+            <h1 className="mb-8 lg:mb-10" aria-label="Connect Mine Sites with the World's Best Geotechnical Labs">
               {headlineLines.map((line, i) => (
                 <div key={line.text} className="overflow-hidden" style={{ lineHeight: 1.0 }}>
                   <motion.span
@@ -331,9 +327,8 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.82, ease: ease.premium }}
             >
-              Critical state determination, liquefaction assessment, and advanced
-              soil characterization — delivered with ASTM‑grade precision for the
-              engineering decisions that matter most.
+              PVGC matches mining companies and mine sites to accredited
+              laboratories globally — faster, simpler, with guaranteed quality.
             </motion.p>
 
             {/* CTAs */}
@@ -344,7 +339,7 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.96, ease: ease.premium }}
             >
               <Link
-                href="/services"
+                href="/post-project"
                 className="group relative inline-flex items-center gap-2.5 font-body font-semibold text-body-sm px-7 py-3.5 rounded-full bg-text-primary text-bg-primary overflow-hidden hover:-translate-y-0.5 hover:shadow-warm transition-all duration-300"
                 style={{ letterSpacing: '-0.01em' }}
               >
@@ -353,16 +348,16 @@ export function HeroSection() {
                   style={{ transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)' }}
                 />
                 <span className="relative z-10 flex items-center gap-2.5">
-                  Explore Services
+                  I Need Lab Work Done
                   <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform duration-300" />
                 </span>
               </Link>
               <Link
-                href="/contact"
+                href="/register-lab"
                 className="inline-flex items-center gap-2.5 font-body font-medium text-body-sm px-7 py-3.5 rounded-full border border-border text-text-primary hover:border-sage hover:bg-sage-surface hover:-translate-y-0.5 transition-all duration-300"
                 style={{ letterSpacing: '-0.01em' }}
               >
-                Request a Quote
+                Register My Laboratory
               </Link>
             </motion.div>
 

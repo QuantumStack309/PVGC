@@ -49,7 +49,7 @@ export function CTASection() {
             <div className="flex items-center gap-3 mb-8">
               <span className="block w-6 h-px bg-sage" />
               <span className="font-mono text-label-sm uppercase tracking-[0.18em] text-sage-dark">
-                Start a Project
+                Join the Network
               </span>
             </div>
 
@@ -58,7 +58,7 @@ export function CTASection() {
               className="font-heading font-bold text-text-primary leading-[1.06] tracking-[-0.028em] mb-6 text-balance"
               style={{ fontSize: 'clamp(2rem, 4.5vw, 4rem)' }}
             >
-              Ready for precision testing<br />
+              Ready to find your lab —<br />
               <span
                 style={{
                   background: 'linear-gradient(135deg, #7A9475 0%, #9E8463 100%)',
@@ -67,48 +67,46 @@ export function CTASection() {
                   backgroundClip: 'text',
                 }}
               >
-                on your next project?
+                or your next project?
               </span>
             </h2>
 
             {/* Body */}
             <p className="font-body text-body-lg text-text-secondary leading-relaxed mb-10 max-w-xl">
-              Submit a testing inquiry and our team will provide a detailed scope,
-              timeline, and cost estimate — typically within 24 hours.
+              Mine sites receive matched lab options within 24 hours. Labs
+              receive approval decisions within 5 business days.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-start gap-4 mb-12">
               <Link
-                href="/contact"
+                href="/post-project"
                 className="group inline-flex items-center gap-2.5 font-body font-medium text-body-md px-8 py-4 rounded-full bg-text-primary text-bg-primary hover:bg-brown transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm"
               >
-                Request a Quote
+                Post a Project
                 <ArrowRight
                   size={15}
                   className="group-hover:translate-x-1 transition-transform duration-300"
                 />
               </Link>
               <Link
-                href="/services"
+                href="/register-lab"
                 className="inline-flex items-center gap-2.5 font-body font-medium text-body-md px-8 py-4 rounded-full bg-transparent text-text-primary border border-border hover:border-sage hover:bg-sage-surface transition-all duration-300 hover:-translate-y-0.5"
               >
-                View Services
+                Register a Lab
               </Link>
             </div>
 
             {/* Direct contact */}
             <div className="flex flex-wrap items-center gap-6 pt-8 border-t border-border-light">
               <span className="font-body text-body-xs text-text-muted">Or reach us directly:</span>
-              {CONTACT_INFO.email && (
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="group flex items-center gap-2 font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-200"
-                >
-                  <Mail size={14} className="text-text-muted group-hover:text-sage-dark transition-colors" />
-                  {CONTACT_INFO.email}
-                </a>
-              )}
+              <a
+                href={`mailto:${CONTACT_INFO.projectsEmail}`}
+                className="group flex items-center gap-2 font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-200"
+              >
+                <Mail size={14} className="text-text-muted group-hover:text-sage-dark transition-colors" />
+                {CONTACT_INFO.projectsEmail}
+              </a>
               {CONTACT_INFO.phones?.map((phone) => (
                 <a
                   key={phone}

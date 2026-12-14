@@ -272,6 +272,12 @@ export const INDUSTRIES = [
     icon:        'landmark',
   },
   {
+    id:          'junior-exploration',
+    name:        'Junior & Exploration Mining',
+    description: 'Right-sized geotechnical testing for companies with one active drill program — no minimum project size, fast turnaround.',
+    icon:        'compass',
+  },
+  {
     id:          'energy',
     name:        'Energy & Resources',
     description: 'Geotechnical support for hydropower, oil & gas, renewable energy, and pipeline corridor investigations.',
@@ -343,4 +349,5 @@ export const INDUSTRY_SERVICE_MAP: Record<string, string[]> = {
   construction:    ['index-testing', 'consolidation'],
   government:      ['strength-stiffness', 'rock-testing', 'consolidation'],
   energy:          ['hydraulic-conductivity', 'rock-testing', 'strength-stiffness'],
+  'junior-exploration': ['index-testing', 'strength-stiffness'],
 }

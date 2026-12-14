@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { HeroSection }         from '@/components/sections/HeroSection'
+import { HowItWorksSection }   from '@/components/sections/HowItWorksSection'
+import { TwoSidesSection }     from '@/components/sections/TwoSidesSection'
 import { TrustSection }        from '@/components/sections/TrustSection'
 import { CapabilitiesSection } from '@/components/sections/CapabilitiesSection'
 import { ServicesSection }     from '@/components/sections/ServicesSection'
@@ -9,36 +11,42 @@ import { WhyPVGCSection }      from '@/components/sections/WhyPVGCSection'
 import { CTASection }          from '@/components/sections/CTASection'
 
 export const metadata: Metadata = {
-  title: 'PVGC — Advanced Geotechnical Laboratory',
+  title: 'PVGC | Find Geotechnical Labs for Mine Sites Worldwide',
   description:
-    'PVGC delivers precision geotechnical laboratory testing — triaxial, direct shear, hydraulic conductivity, rock testing, and more — all ASTM compliant. Trusted by engineering firms, mining companies, and infrastructure developers.',
+    'PVGC matches mining companies and mine sites to accredited geotechnical labs globally — faster, simpler, with guaranteed quality. Post a project or register your laboratory.',
 }
 
 export default function HomePage() {
   return (
     <>
-      {/* 01 — Cinematic hero */}
+      {/* 01 — Cinematic hero (marketplace framing + network stats) */}
       <HeroSection />
 
-      {/* 02 — Trust & expertise introduction */}
+      {/* 02 — How It Works: Post / Match / Get Tested */}
+      <HowItWorksSection />
+
+      {/* 03 — Two Sides, One Network */}
+      <TwoSidesSection />
+
+      {/* 04 — Trust & expertise introduction */}
       <TrustSection />
 
-      {/* 03 — Testing capabilities accordion */}
+      {/* 05 — Testing capabilities accordion */}
       <CapabilitiesSection />
 
-      {/* 04 — Interactive services showcase */}
+      {/* 06 — Interactive services showcase */}
       <ServicesSection />
 
-      {/* 05 — Industries served */}
+      {/* 07 — Industries served */}
       <IndustriesSection />
 
-      {/* 06 — Laboratory standards & precision */}
+      {/* 08 — Laboratory standards & precision */}
       <StandardsSection />
 
-      {/* 07 — Why choose PVGC */}
+      {/* 09 — Why choose PVGC */}
       <WhyPVGCSection />
 
-      {/* 08 — Premium CTA */}
+      {/* 10 — Premium CTA */}
       <CTASection />
     </>
   )
