@@ -97,16 +97,16 @@ export function Navbar() {
             {/* ── Desktop CTA ─────────────────────────────────── */}
             <div className="hidden lg:flex items-center gap-3">
               <Link
-                href="/contact"
+                href="/register-lab"
                 className="btn-secondary text-body-sm"
               >
-                Request a Quote
+                Register My Lab
               </Link>
               <Link
-                href="/contact"
+                href="/post-project"
                 className="btn-primary text-body-sm"
               >
-                Get in Touch
+                Post a Project
               </Link>
             </div>
 
@@ -204,11 +204,11 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.5, ease: ease.premium }}
               >
-                <Link href="/contact" className="btn-primary w-full justify-center text-body-md py-4">
-                  Request a Quote
+                <Link href="/post-project" className="btn-primary w-full justify-center text-body-md py-4">
+                  Post a Project
                 </Link>
-                <Link href="/contact" className="btn-secondary w-full justify-center text-body-sm">
-                  Get in Touch
+                <Link href="/register-lab" className="btn-secondary w-full justify-center text-body-sm">
+                  Register My Lab
                 </Link>
               </motion.div>
             </motion.div>

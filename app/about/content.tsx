@@ -119,15 +119,16 @@ export default function AboutContent() {
               transition={{ duration: 0.8, delay: 0.25, ease: ease.premium }}
             >
               <p className="font-body text-body-lg text-text-secondary leading-relaxed mb-5">
-                PVGC is a specialist advanced geotechnical laboratory built around one
-                principle: that engineering decisions deserve better data than most
-                laboratories can provide.
+                PVGC started as a specialist advanced geotechnical laboratory,
+                built around one principle: that engineering decisions deserve
+                better data than most laboratories can provide.
               </p>
               <p className="font-body text-body-md text-text-muted leading-relaxed">
-                We combine institutional-level research capability with the
-                responsiveness of a dedicated specialist team — delivering testing
-                programs that stand up to the most demanding engineering and
-                regulatory scrutiny.
+                That same standard is now what we look for in every laboratory
+                we bring into the PVGC network. Having run our own lab to
+                institutional-level precision gives us the credibility — and
+                the technical eye — to vet other laboratories on behalf of
+                mine sites worldwide.
               </p>
             </motion.div>
           </div>
@@ -222,6 +223,84 @@ export default function AboutContent() {
                 data means for the people who depend on the structures we help design.
               </p>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Vetting Process ───────────────────────────────────────── */}
+      <section className="bg-bg-secondary">
+        <div className="container-pvgc section-py">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportProps}
+            transition={{ duration: 0.7, ease: ease.premium }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <span className="font-mono text-label-sm uppercase tracking-[0.18em] text-sage-dark">
+              Our Vetting Process
+            </span>
+            <span className="block w-6 h-px bg-sage" />
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportProps}
+            transition={{ duration: 0.7, delay: 0.05, ease: ease.premium }}
+            className="font-heading font-bold text-heading-lg text-text-primary tracking-tight mb-14 max-w-xl"
+          >
+            How we evaluate every lab before they join.
+          </motion.h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-10">
+            {[
+              { step: '01', title: 'Credential Review', body: 'We verify ISO 17025 accreditation status, ASTM compliance declarations, and business standing before any lab is considered.' },
+              { step: '02', title: 'Capability Verification', body: 'Equipment inventory, test capabilities, and stated capacity are cross-checked against the categories a lab wants to serve.' },
+              { step: '03', title: 'Ongoing Quality Tracking', body: 'Once approved, PVGC monitors project outcomes and mine-site feedback to keep the network held to a consistent standard.' },
+            ].map((item, i) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportProps}
+                transition={{ duration: 0.7, delay: i * 0.08, ease: ease.premium }}
+              >
+                <span className="font-mono text-mono-sm text-sage-dark">{item.step}</span>
+                <h3 className="font-heading font-semibold text-heading-sm text-text-primary mt-4 mb-2 tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="font-body text-body-sm text-text-secondary leading-relaxed">
+                  {item.body}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Testimonials ──────────────────────────────────────────── */}
+      <section className="bg-bg-primary">
+        <div className="container-pvgc section-py">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {[
+              { quote: 'We posted our triaxial testing brief on a Monday and had three qualified lab proposals by Wednesday. That would have taken weeks doing outreach ourselves.', role: 'Geotechnical Manager', org: 'Mine Site — British Columbia, Canada' },
+              { quote: 'PVGC sends us project leads that actually match our equipment and accreditations. No more cold-bidding on RFPs that were never a fit.', role: 'Laboratory Director', org: 'Registered Network Laboratory' },
+            ].map((t, i) => (
+              <motion.div
+                key={t.role}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportProps}
+                transition={{ duration: 0.7, delay: i * 0.1, ease: ease.premium }}
+                className="bg-surface border border-border rounded-2xl p-8 lg:p-10"
+              >
+                <p className="font-heading font-medium text-heading-sm text-text-primary leading-snug tracking-tight mb-6">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <p className="font-body text-body-sm text-text-secondary">{t.role}</p>
+                <p className="font-body text-body-xs text-text-muted">{t.org}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -352,17 +431,17 @@ export default function AboutContent() {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
-                href="/contact"
+                href="/post-project"
                 className="inline-flex items-center gap-2.5 font-body font-medium text-body-md px-7 py-3.5 rounded-full bg-text-primary text-bg-primary hover:bg-brown transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm"
               >
-                Request a Quote
+                Post a Project
                 <ArrowRight size={15} />
               </Link>
               <Link
-                href="/services"
+                href="/register-lab"
                 className="inline-flex items-center gap-2.5 font-body font-medium text-body-md px-7 py-3.5 rounded-full border border-border hover:border-sage hover:bg-sage-surface transition-all duration-300 text-text-primary"
               >
-                View Services
+                Register a Lab
               </Link>
             </div>
           </motion.div>

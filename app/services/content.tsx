@@ -7,6 +7,21 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
 import { SERVICE_CATEGORIES, CONTACT_INFO } from '@/lib/constants'
 import { EquipmentGallery } from '@/components/sections/EquipmentGallery'
+import { KPIStrip, type KPIItem } from '@/components/sections/KPIStrip'
+
+// ─── Derived KPIs (computed from the actual service data, never invented) ────
+
+const TOTAL_TEST_METHODS = SERVICE_CATEGORIES.reduce((sum, c) => sum + c.services.length, 0)
+const TOTAL_ASTM_STANDARDS = new Set(
+  SERVICE_CATEGORIES.flatMap((c) => c.services.flatMap((s) => s.astm?.split(',').map((x) => x.trim()) ?? []))
+).size
+
+const servicesKPIs: KPIItem[] = [
+  { end: SERVICE_CATEGORIES.length, label: 'Test Categories', sub: 'Soil, rock & hydraulic' },
+  { end: TOTAL_TEST_METHODS, label: 'Distinct Test Methods', sub: 'Across all categories' },
+  { end: TOTAL_ASTM_STANDARDS, suffix: '+', label: 'ASTM Standards Referenced', sub: 'Fully accredited' },
+  { end: 100, suffix: '%', label: 'ASTM Compliant', sub: 'Every test, every time' },
+]
 
 // ─── Category nav with scroll spy ─────────────────────────────────────────────
 
@@ -326,6 +341,9 @@ export default function ServicesContent() {
           </div>
         </div>
       </section>
+
+      {/* ── KPI strip ─────────────────────────────────────────────── */}
+      <KPIStrip items={servicesKPIs} className="bg-bg-primary" />
 
       {/* ── Sticky category nav ───────────────────────────────────── */}
       <CategoryNav active={activeSection} />

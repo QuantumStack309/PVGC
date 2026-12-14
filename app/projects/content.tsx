@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
 import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
+import { KPIStrip, type KPIItem } from '@/components/sections/KPIStrip'
 
 // ─── Case study data ──────────────────────────────────────────────────────────
 
@@ -88,6 +89,19 @@ export default function ProjectsContent() {
   const featured = projects.find((p) => p.highlight)!
   const rest = projects.filter((p) => !p.highlight)
 
+  // Derived from the case studies above — never invented.
+  const distinctIndustries = new Set(projects.map((p) => p.industry)).size
+  const distinctTests = new Set(projects.flatMap((p) => p.tests)).size
+  const years = projects.map((p) => parseInt(p.year, 10))
+  const yearSpan = Math.max(...years) - Math.min(...years) + 1
+
+  const projectsKPIs: KPIItem[] = [
+    { end: projects.length, label: 'Featured Case Studies', sub: 'Representative project work' },
+    { end: distinctIndustries, label: 'Industries Represented', sub: 'Mining to energy & resources' },
+    { end: distinctTests, label: 'Test Methods Applied', sub: 'Across all case studies' },
+    { end: yearSpan, suffix: '+', label: 'Years of Project History', sub: `${Math.min(...years)}–${Math.max(...years)}` },
+  ]
+
   return (
     <>
       {/* Hero */}
@@ -138,6 +152,9 @@ export default function ProjectsContent() {
           </div>
         </div>
       </section>
+
+      {/* KPI strip */}
+      <KPIStrip items={projectsKPIs} className="bg-bg-primary" />
 
       {/* Featured project */}
       <section className="bg-bg-secondary">
