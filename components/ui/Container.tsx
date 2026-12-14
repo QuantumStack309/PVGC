@@ -32,7 +32,6 @@ export function Container({
   id,
 }: ContainerProps) {
   return (
-    // @ts-expect-error — polymorphic tag
     <Tag
       id={id}
       className={cn(
@@ -69,7 +68,6 @@ export function Section({
   fullBleed = false,
 }: SectionProps) {
   return (
-    // @ts-expect-error — polymorphic tag
     <Tag
       id={id}
       className={cn('section-py', className)}
