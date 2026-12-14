@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, Layers, Maximize2, Settings, BadgeCheck, FileText, Headphones } from 'lucide-react'
+import { ArrowRight, Layers, Maximize2, Settings } from 'lucide-react'
 import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -190,9 +190,9 @@ export default function AboutContent() {
                 className="font-heading font-semibold text-text-primary leading-[1.18] tracking-tight"
                 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.25rem)' }}
               >
-                "To deliver institutional-level geotechnical research capability
+                &ldquo;To deliver institutional-level geotechnical research capability
                 with the responsiveness and precision of a dedicated specialist
-                laboratory."
+                laboratory.&rdquo;
               </blockquote>
             </motion.div>
 
@@ -207,7 +207,7 @@ export default function AboutContent() {
                 PVGC was founded by senior geotechnical engineers who recognized a gap
                 in the market: the testing programs demanded by modern mine design,
                 infrastructure engineering, and environmental work required capabilities
-                that most commercial laboratories simply didn't offer.
+                that most commercial laboratories simply didn&apos;t offer.
               </p>
               <p className="font-body text-body-md text-text-muted leading-relaxed">
                 Today, our laboratory houses large-scale triaxial equipment, custom-designed

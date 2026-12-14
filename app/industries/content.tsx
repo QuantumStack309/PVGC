@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
+import { ease, viewportProps } from '@/lib/animations'
 import { INDUSTRIES, SERVICE_CATEGORIES } from '@/lib/constants'
 import { KPIStrip, type KPIItem } from '@/components/sections/KPIStrip'
 import { CapabilityFinder } from '@/components/sections/CapabilityFinder'
@@ -325,7 +325,7 @@ export default function IndustriesContent() {
                 className="font-heading font-bold text-text-primary leading-tight tracking-tight"
                 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)' }}
               >
-                Don't see your sector? Let's talk.
+                Don&apos;t see your sector? Let&apos;s talk.
               </h2>
               <p className="font-body text-body-md text-text-secondary leading-relaxed mt-3">
                 PVGC supports any geotechnical application that requires

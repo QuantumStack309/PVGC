@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowRight, MapPin } from 'lucide-react'
 import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
 import { KPIStrip, type KPIItem } from '@/components/sections/KPIStrip'
 
