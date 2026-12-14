@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendNotificationEmail, renderNotificationEmail } from '@/lib/email'
-import { CONTACT_INFO } from '@/lib/constants'
+import { NOTIFICATION_EMAIL } from '@/lib/constants'
 import { isValidEmail } from '@/lib/validation'
 
 export async function POST(req: NextRequest) {
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   }
 
   const isLab = mode === 'lab'
-  const to = isLab ? CONTACT_INFO.labsEmail : CONTACT_INFO.projectsEmail
+  const to = NOTIFICATION_EMAIL
 
   const html = renderNotificationEmail({
     heading: isLab

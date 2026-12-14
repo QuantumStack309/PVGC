@@ -33,6 +33,12 @@ export const CONTACT_INFO = {
   address:       'Fredericton, NB, Canada',
 }
 
+// Where form-submission notification emails actually land. Kept separate
+// from CONTACT_INFO above (which is the branded address shown publicly on
+// the site) so the real inbox can be swapped without touching what visitors
+// see. Every form (Contact, Post a Project, Register a Lab) sends here.
+export const NOTIFICATION_EMAIL = 'het.vekariya51@gmail.com'
+
 // ─── Network stats (marketplace-wide, not just PVGC's own lab) ───────────────
 // NOTE: these are the network's own claimed figures (labs, countries, matches).
 // Flag to the business owner: confirm these are real/current before publishing —
