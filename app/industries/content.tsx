@@ -4,7 +4,16 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ease, viewportProps, staggerContainer, fadeUp } from '@/lib/animations'
-import { INDUSTRIES } from '@/lib/constants'
+import { INDUSTRIES, SERVICE_CATEGORIES } from '@/lib/constants'
+import { KPIStrip, type KPIItem } from '@/components/sections/KPIStrip'
+import { CapabilityFinder } from '@/components/sections/CapabilityFinder'
+
+const industriesKPIs: KPIItem[] = [
+  { end: INDUSTRIES.length, label: 'Industries Served', sub: 'Across every major sector' },
+  { end: SERVICE_CATEGORIES.length, label: 'Test Categories Applied', sub: 'Matched to your sector' },
+  { end: 15, suffix: '+', label: 'Years Combined Expertise', sub: 'Senior professionals' },
+  { end: 24, suffix: 'hr', label: 'Proposal Turnaround', sub: 'On business days' },
+]
 
 // ─── Industry-specific service highlights ─────────────────────────────────────
 
@@ -199,6 +208,9 @@ export default function IndustriesContent() {
         </div>
       </section>
 
+      {/* KPI strip */}
+      <KPIStrip items={industriesKPIs} className="bg-bg-primary" />
+
       {/* Industry sections */}
       {INDUSTRIES.map((industry, i) => {
         const details = industryDetails[industry.id]
@@ -291,6 +303,9 @@ export default function IndustriesContent() {
           </section>
         )
       })}
+
+      {/* Capability Finder */}
+      <CapabilityFinder background="bg-bg-primary" />
 
       {/* CTA */}
       <section className="bg-bg-secondary">

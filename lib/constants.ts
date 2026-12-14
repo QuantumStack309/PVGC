@@ -238,3 +238,17 @@ export const FEATURED_ASTM = [
   'D3080', 'D5321', 'D7608', 'D4015', 'D5084',
   'D7012', 'D5607', 'D4318', 'D6913', 'D4647',
 ] as const
+
+// ─── Industry → Service Category map (for the Capability Finder) ─────────────
+// Which test categories are most relevant to each industry. Mirrors the test
+// lists already written out on the Industries page, just indexed by category
+// slug so Services and Industries can cross-link each other.
+
+export const INDUSTRY_SERVICE_MAP: Record<string, string[]> = {
+  mining:          ['strength-stiffness', 'consolidation', 'index-testing'],
+  infrastructure:  ['consolidation', 'strength-stiffness', 'index-testing', 'rock-testing'],
+  environmental:   ['hydraulic-conductivity', 'filter-testing', 'unsaturated-soils', 'index-testing'],
+  construction:    ['index-testing', 'consolidation'],
+  government:      ['strength-stiffness', 'rock-testing', 'consolidation'],
+  energy:          ['hydraulic-conductivity', 'rock-testing', 'strength-stiffness'],
+}
