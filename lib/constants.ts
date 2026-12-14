@@ -4,22 +4,114 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
+// PVGC is now a two-sided marketplace (mine sites <-> accredited labs), not a
+// single lab's own marketing site — the nav reflects both sides.
 
 export const NAV_LINKS = [
+  { label: 'For Mine Sites',   href: '/for-mine-sites'   },
+  { label: 'For Labs',         href: '/for-laboratories' },
+  { label: 'Post a Project',   href: '/post-project'     },
+  { label: 'Register a Lab',   href: '/register-lab'     },
+  { label: 'About',            href: '/about'            },
+  { label: 'Contact',          href: '/contact'          },
+] as const
+
+// Reference links still used by Services/Industries/Projects (not in the main nav).
+export const SECONDARY_NAV_LINKS = [
   { label: 'Services',   href: '/services'   },
   { label: 'Industries', href: '/industries' },
   { label: 'Projects',   href: '/projects'   },
-  { label: 'About',      href: '/about'      },
-  { label: 'Contact',    href: '/contact'    },
 ] as const
 
 // ─── Contact ─────────────────────────────────────────────────────────────────
 
 export const CONTACT_INFO = {
-  email:   'het.vekariya51@gmail.com',
-  phones:  ['+1 (647) 864-5112', '+(506) 451-5811'],
-  address: 'Fredericton, NB, Canada',
+  projectsEmail: 'projects@pvgc.ca',
+  labsEmail:     'labs@pvgc.ca',
+  email:         'projects@pvgc.ca', // default / generic contact
+  phones:        ['+1 (647) 864-5112', '+(506) 451-5811'],
+  address:       'Fredericton, NB, Canada',
 }
+
+// ─── Network stats (marketplace-wide, not just PVGC's own lab) ───────────────
+// NOTE: these are the network's own claimed figures (labs, countries, matches).
+// Flag to the business owner: confirm these are real/current before publishing —
+// unlike the ASTM/category counts (which are derived from this codebase), these
+// describe business traction and must come from the owner, not be invented.
+
+export const NETWORK_STATS = [
+  { end: 150, suffix: '+', label: 'Registered Labs',     sub: 'Vetted global network' },
+  { end: 22,  suffix: '+', label: 'Countries',           sub: 'Worldwide lab coverage' },
+  { end: 340, suffix: '+', label: 'Projects Matched',    sub: 'Mine sites served' },
+  { end: 24,  suffix: 'hr', label: 'Matching Time',      sub: 'Brief to lab proposals' },
+] as const
+
+// ─── How Matching Works ───────────────────────────────────────────────────────
+
+export const HOW_IT_WORKS = [
+  { step: '01', title: 'Post',       body: 'Mine site submits a project brief on pvgc.ca — sample count, test types, timeline.' },
+  { step: '02', title: 'Match',      body: 'PVGC matches the brief to qualified, vetted labs from our global network.' },
+  { step: '03', title: 'Get Tested', body: "Labs submit proposals, the site selects one, and testing begins — PVGC monitors quality throughout." },
+] as const
+
+// ─── For Mine Sites page ──────────────────────────────────────────────────────
+
+export const MINE_SITE_STEPS = [
+  { step: '01', title: 'Post Your Brief',     body: 'Tell us what you need tested — sample count, test types, timeline, location. Takes 5 minutes.' },
+  { step: '02', title: 'Receive Proposals',   body: 'PVGC matches your brief to qualified, vetted labs in our network. Proposals arrive within 24 hours.' },
+  { step: '03', title: 'Select & Start',      body: 'Compare proposals, choose your lab, and get to work. PVGC monitors quality through completion.' },
+] as const
+
+export const MINE_SITE_SECTORS = [
+  { name: 'Tailings',    body: 'CSL determination, tailings characterization, and dam safety testing.' },
+  { name: 'Exploration', body: 'Geotechnical index and strength testing for early-stage drill programs.' },
+  { name: 'Open-Pit',    body: 'Slope stability, rock strength, and large-scale shear testing.' },
+  { name: 'Underground', body: 'Ground support design data and rock mass characterization.' },
+] as const
+
+export const MINE_SITE_TRUST = [
+  { title: 'ASTM Compliance',  body: 'Every lab in our network tests to current ASTM International standards.' },
+  { title: 'ISO 17025 Network', body: 'Registered labs hold or are pursuing ISO 17025 accreditation.' },
+  { title: 'PVGC Vetting',     body: 'We review credentials, equipment, and track record before any lab joins the network.' },
+] as const
+
+// ─── For Laboratories page ────────────────────────────────────────────────────
+
+export const LAB_BENEFITS = [
+  { title: 'Qualified Leads',   body: 'Mining project briefs matched to your specific test capabilities — not generic inquiries.' },
+  { title: 'No Cold Outreach',  body: 'Leads come to you. No more chasing mine sites or bidding blind on RFPs.' },
+  { title: 'Global Visibility', body: 'Appear in front of mine sites and mining companies worldwide, not just your local market.' },
+] as const
+
+export const LAB_REQUIREMENTS = [
+  'ISO 17025 accreditation preferred (in-progress accepted)',
+  'ASTM testing capability across at least one core category',
+  'Minimum equipment list on file (triaxial, direct shear, consolidation, etc.)',
+]
+
+export const LAB_PRICING = [
+  { title: 'Registration Fee',  value: 'CAD $500–$1,500/yr', body: 'Annual fee to appear in the network, includes a profile page on pvgc.ca.' },
+  { title: 'Project Commission', value: '8–12%',             body: 'Paid only when you win a project through PVGC. Invoiced upon project start.' },
+  { title: 'Featured Listing',  value: 'CAD $200–$500/mo',   body: 'Optional — premium placement at the top of search results for your specialties.' },
+] as const
+
+// ─── Project intake form options (Post a Project / Contact) ──────────────────
+
+export const PROJECT_TYPES = [
+  { value: 'tailings',       label: 'Tailings / Dam Safety' },
+  { value: 'exploration',    label: 'Exploration' },
+  { value: 'open-pit',       label: 'Open-Pit' },
+  { value: 'underground',    label: 'Underground' },
+  { value: 'infrastructure', label: 'Infrastructure / Site Works' },
+  { value: 'other',          label: 'Other' },
+]
+
+export const PROJECT_TIMELINE_OPTIONS = [
+  { value: 'immediate', label: 'Immediate (within 2 weeks)' },
+  { value: '1-3mo',     label: '1 – 3 months' },
+  { value: '3-6mo',     label: '3 – 6 months' },
+  { value: '6plus',     label: '6+ months / Planning phase' },
+]
 
 // ─── Services Overview (navigation summary) ───────────────────────────────────
 

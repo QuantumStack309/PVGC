@@ -45,23 +45,23 @@ export function Footer() {
                 className="font-heading font-bold text-text-primary leading-[1.08] tracking-[-0.025em] text-balance"
                 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)' }}
               >
-                Precision testing for your most demanding
-                engineering challenges.
+                Post a project or join the network —
+                either way, we&rsquo;ll connect you.
               </h2>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
-                href="/contact"
+                href="/post-project"
                 className="inline-flex items-center justify-center gap-2.5 font-body font-medium text-body-md px-7 py-3.5 rounded-full bg-text-primary text-bg-primary hover:bg-brown transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm"
               >
-                Request a Quote
+                Post a Project
               </Link>
               <Link
-                href="/services"
+                href="/register-lab"
                 className="inline-flex items-center justify-center gap-2.5 font-body font-medium text-body-md px-7 py-3.5 rounded-full bg-transparent text-text-primary border border-border hover:border-sage hover:bg-sage-surface transition-all duration-300 hover:-translate-y-0.5"
               >
-                View Services
+                Register a Lab
               </Link>
             </div>
           </div>
@@ -85,21 +85,25 @@ export function Footer() {
             </Link>
 
             <p className="font-body text-body-sm text-text-muted leading-relaxed mb-7 max-w-xs">
-              Advanced geotechnical laboratory services. Precision engineering
-              testing trusted by mining, infrastructure, and environmental
-              engineering firms worldwide.
+              PVGC connects mine sites worldwide with accredited geotechnical
+              labs — fast matching, verified quality, global reach.
             </p>
 
             <div className="space-y-3">
-              {CONTACT_INFO.email && (
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="flex items-center gap-2.5 font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-200 group"
-                >
-                  <Mail size={13} className="text-text-muted group-hover:text-sage transition-colors shrink-0" />
-                  {CONTACT_INFO.email}
-                </a>
-              )}
+              <a
+                href={`mailto:${CONTACT_INFO.projectsEmail}`}
+                className="flex items-center gap-2.5 font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-200 group"
+              >
+                <Mail size={13} className="text-text-muted group-hover:text-sage transition-colors shrink-0" />
+                {CONTACT_INFO.projectsEmail}
+              </a>
+              <a
+                href={`mailto:${CONTACT_INFO.labsEmail}`}
+                className="flex items-center gap-2.5 font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-200 group"
+              >
+                <Mail size={13} className="text-text-muted group-hover:text-sage transition-colors shrink-0" />
+                {CONTACT_INFO.labsEmail}
+              </a>
               {CONTACT_INFO.phones?.map((phone) => (
                 <a
                   key={phone}
