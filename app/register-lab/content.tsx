@@ -7,6 +7,11 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { ease } from '@/lib/animations'
 import { Container } from '@/components/ui/Container'
 import { SERVICE_CATEGORIES } from '@/lib/constants'
+import { COUNTRIES } from '@/lib/countries'
+import { isValidEmail, isValidPhone } from '@/lib/validation'
+import { PhoneField } from '@/components/ui/PhoneField'
+
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c, label: c }))
 
 // NOTE: same caveat as /post-project — the live wizard's static markup only
 // exposes step 1 ("Basic Info"); steps 2-6 here are a reasonable
@@ -40,10 +45,10 @@ const initialState: FormState = {
 }
 
 function Input({
-  label, value, onChange, placeholder, type = 'text', required,
+  label, value, onChange, placeholder, type = 'text', required, error,
 }: {
   label: string; value: string; onChange: (v: string) => void
-  placeholder?: string; type?: string; required?: boolean
+  placeholder?: string; type?: string; required?: boolean; error?: string
 }) {
   return (
     <div>
@@ -56,8 +61,10 @@ function Input({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
+        aria-invalid={!!error}
         className="w-full bg-bg-primary border border-border rounded-lg px-4 py-3 font-body text-body-sm text-text-primary placeholder:text-text-muted/60 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all duration-200"
       />
+      {error && <p className="mt-1.5 font-body text-body-xs text-red-600">{error}</p>}
     </div>
   )
 }
@@ -130,9 +137,14 @@ export default function RegisterLabContent() {
 
   const isLast = step === STEP_LABELS.length - 1
 
+  const contactEmailError = form.contactEmail && !isValidEmail(form.contactEmail)
+    ? 'Enter a valid email address.' : undefined
+  const contactPhoneError = form.contactPhone && !isValidPhone(form.contactPhone)
+    ? 'Enter a valid phone number.' : undefined
+
   const canContinue = () => {
     if (step === 0) return form.labName && form.country
-    if (step === 5) return form.contactEmail
+    if (step === 5) return form.contactEmail && !contactEmailError && !contactPhoneError
     return true
   }
 
@@ -140,6 +152,10 @@ export default function RegisterLabContent() {
     e.preventDefault()
     if (!isLast) {
       setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1))
+      return
+    }
+    if (contactEmailError || contactPhoneError) {
+      setError('Please fix the highlighted fields before submitting.')
       return
     }
     setLoading(true)
@@ -217,7 +233,7 @@ export default function RegisterLabContent() {
                   {step === 0 && (
                     <>
                       <Input label="Laboratory Name" value={form.labName} onChange={set('labName')} required placeholder="e.g. Cascade Geotechnical Labs" />
-                      <Input label="Country" value={form.country} onChange={set('country')} required placeholder="e.g. Peru" />
+                      <Select label="Country" value={form.country} onChange={set('country')} options={COUNTRY_OPTIONS} placeholder="Select a country" required />
                       <Input label="Year Founded" type="number" value={form.yearFounded} onChange={set('yearFounded')} placeholder="e.g. 2012" />
                       <Input label="Team Size" value={form.teamSize} onChange={set('teamSize')} placeholder="e.g. 18" />
                     </>
@@ -291,8 +307,8 @@ export default function RegisterLabContent() {
                         <p className="font-body text-body-xs text-text-muted">{form.country || '—'} · {form.testCapabilities.length} categor{form.testCapabilities.length === 1 ? 'y' : 'ies'} selected</p>
                       </div>
                       <Input label="Contact Name" value={form.contactName} onChange={set('contactName')} placeholder="Jane Smith" />
-                      <Input label="Contact Email" type="email" value={form.contactEmail} onChange={set('contactEmail')} required placeholder="jane@lab.com" />
-                      <Input label="Contact Phone" type="tel" value={form.contactPhone} onChange={set('contactPhone')} placeholder="+1 (000) 000-0000" />
+                      <Input label="Contact Email" type="email" value={form.contactEmail} onChange={set('contactEmail')} required placeholder="jane@lab.com" error={contactEmailError} />
+                      <PhoneField label="Contact Phone" value={form.contactPhone} onChange={set('contactPhone')} error={contactPhoneError} />
                     </>
                   )}
                 </motion.div>

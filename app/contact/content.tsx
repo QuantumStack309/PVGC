@@ -5,7 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle2, Loader2, Briefcase, FlaskConical } from 'lucide-react'
 import { ease, viewportProps } from '@/lib/animations'
 import { CONTACT_INFO, PROJECT_TIMELINE_OPTIONS } from '@/lib/constants'
+import { COUNTRIES } from '@/lib/countries'
+import { isValidEmail, isValidPhone } from '@/lib/validation'
+import { PhoneField } from '@/components/ui/PhoneField'
 import { cn } from '@/lib/utils'
+
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c, label: c }))
 
 // ─── Form state types ──────────────────────────────────────────────────────────
 
@@ -27,11 +32,11 @@ const initialLabForm: LabFormData = { labName: '', country: '', email: '', phone
 // ─── Input components ──────────────────────────────────────────────────────────
 
 function Field({
-  label, type = 'text', value, onChange, required, placeholder,
+  label, type = 'text', value, onChange, required, placeholder, error,
 }: {
   label: string; type?: string
   value: string; onChange: (v: string) => void
-  required?: boolean; placeholder?: string
+  required?: boolean; placeholder?: string; error?: string
 }) {
   return (
     <div className="group">
@@ -44,8 +49,10 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
+        aria-invalid={!!error}
         className="w-full bg-bg-primary border border-border rounded-lg px-4 py-3 font-body text-body-sm text-text-primary placeholder:text-text-muted/60 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all duration-200"
       />
+      {error && <p className="mt-1.5 font-body text-body-xs text-red-600">{error}</p>}
     </div>
   )
 }
@@ -100,10 +107,29 @@ export default function ContactContent() {
   const setLab = (field: keyof LabFormData) => (value: string) =>
     setLabForm((prev) => ({ ...prev, [field]: value }))
 
+  const projectEmailError = projectForm.email && !isValidEmail(projectForm.email)
+    ? 'Enter a valid email address.' : undefined
+  const projectPhoneError = projectForm.phone && !isValidPhone(projectForm.phone)
+    ? 'Enter a valid phone number.' : undefined
+  const labEmailError = labForm.email && !isValidEmail(labForm.email)
+    ? 'Enter a valid email address.' : undefined
+  const labPhoneError = labForm.phone && !isValidPhone(labForm.phone)
+    ? 'Enter a valid phone number.' : undefined
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
     setError(null)
+
+    if (mode === 'project' && (projectEmailError || projectPhoneError)) {
+      setError('Please fix the highlighted fields before submitting.')
+      return
+    }
+    if (mode === 'lab' && (labEmailError || labPhoneError)) {
+      setError('Please fix the highlighted fields before submitting.')
+      return
+    }
+
+    setLoading(true)
     try {
       const payload = mode === 'project'
         ? { mode, ...projectForm }
@@ -280,8 +306,8 @@ export default function ContactContent() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <Field label="Email" type="email" value={projectForm.email} onChange={setProject('email')} required placeholder="jane@firm.com" />
-                      <Field label="Phone" type="tel" value={projectForm.phone} onChange={setProject('phone')} placeholder="+1 (000) 000-0000" />
+                      <Field label="Email" type="email" value={projectForm.email} onChange={setProject('email')} required placeholder="jane@firm.com" error={projectEmailError} />
+                      <PhoneField label="Phone" value={projectForm.phone} onChange={setProject('phone')} error={projectPhoneError} />
                     </div>
 
                     <div>
@@ -346,12 +372,12 @@ export default function ContactContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <Field label="Laboratory Name" value={labForm.labName} onChange={setLab('labName')} required placeholder="e.g. Cascade Geotechnical Labs" />
-                      <Field label="Country" value={labForm.country} onChange={setLab('country')} placeholder="e.g. Peru" />
+                      <SelectField label="Country" value={labForm.country} onChange={setLab('country')} options={COUNTRY_OPTIONS} placeholder="Select a country" />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <Field label="Email" type="email" value={labForm.email} onChange={setLab('email')} required placeholder="contact@lab.com" />
-                      <Field label="Phone" type="tel" value={labForm.phone} onChange={setLab('phone')} placeholder="+1 (000) 000-0000" />
+                      <Field label="Email" type="email" value={labForm.email} onChange={setLab('email')} required placeholder="contact@lab.com" error={labEmailError} />
+                      <PhoneField label="Phone" value={labForm.phone} onChange={setLab('phone')} error={labPhoneError} />
                     </div>
 
                     {error && (

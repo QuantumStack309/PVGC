@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendNotificationEmail, renderNotificationEmail } from '@/lib/email'
 import { CONTACT_INFO } from '@/lib/constants'
+import { isValidEmail } from '@/lib/validation'
 
 export async function POST(req: NextRequest) {
   let body: Record<string, string>
@@ -17,6 +18,9 @@ export async function POST(req: NextRequest) {
   }
   if (mode === 'lab' && !labName) {
     return NextResponse.json({ ok: false, error: 'Missing required fields.' }, { status: 400 })
+  }
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ ok: false, error: 'Enter a valid email address.' }, { status: 400 })
   }
 
   const isLab = mode === 'lab'
